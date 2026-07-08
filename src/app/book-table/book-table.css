@@ -1,0 +1,65 @@
+.defoult-book-table ul {
+    display: flex;
+    gap: 15px;
+    
+
+}
+.defoult-book-table ul li {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+
+    
+
+}
+.defoult-book-table ul li:hover{
+    color: #f97316;
+    cursor: pointer;
+}
+.defoult-book-table ul li span {
+    width: 30px;
+    height: 30px;
+    background-color: #dad8d8;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.table-party-size ul{
+    display: flex;
+    gap: 15px;
+
+}
+.table-party-size ul li{
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    border: 1px solid #dad8d8;
+    width: 60px;
+    border-radius: 5px;
+    padding: 3px;
+    font-weight: bold;
+
+    
+}
+.table-party-size ul li:hover{
+    background-color: #004337b0;
+    cursor: pointer;
+color: #fff;
+}
+
+.talble-pocition ul{
+    display: flex;
+    gap: 10px;
+}
+.talble-pocition ul li{
+    padding: 10px;
+    align-items: center;
+    justify-content: center;
+    
+    width: 50px;
+    height: 50px;
+    border-radius: 5px;
+    background-color: red;
+}

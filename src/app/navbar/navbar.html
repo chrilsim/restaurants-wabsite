@@ -1,0 +1,28 @@
+<div class="navbar z-100 w-full p-2 drop-shadow-lg droup-shadow-gray-400 bg-white sticky top-0">
+    <div class="nav-bar-diplay max-w-[1500px] p-2  bg-white m-auto flex justify-between items-center">
+        <img routerLink="/home"  class="max-w-[160px] cursor-pointer" src="assets/icon/logo.png" alt="Logo">
+        <!-- ------------------location search cart---------------- -->
+
+        <div class="location-search-cart flex ps-3 gap-2 items-center justify-end w-[100%] ">
+            <button
+                class="location-btn flex items-center gap-1 p-2 rounded-full w-10 md:w-[180px] lg:w-[220px] xl:w-[280px]">
+                <mat-icon>my_location</mat-icon>
+
+                <p class="hidden md:block flex-1 min-w-0 truncate font-medium">
+                    Can not get current location
+                </p>
+            </button>
+            <div class="flex items-center gap-2 bg-gray-100 rounded-full px-3 py-2 w-11 md:w-[180px] lg:w-[220px] xl:w-[380px]">
+                <mat-icon class="text-gray-500">search</mat-icon>
+
+                <input type="text" class="flex-1 bg-transparent outline-none min-w-0 hidden md:block"
+                    placeholder="Search for restaurant, cuisine or a dish" />
+            </div>
+            <div class="cart-bar">
+                <button class="cart-btn flex gap-1 items-center py-2 px-3 rounded-full bg-transparent">
+                    <mat-icon>shopping_cart</mat-icon>
+                    <p class="font-medium text-lg">Cart</p>
+                </button>
+            </div>
+        </div>
+    </div>

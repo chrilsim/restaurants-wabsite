@@ -1,0 +1,17 @@
+<button
+    [type]="type"
+    [disabled]="disabled"
+    class="px-4 py-2 rounded-lg font-medium transition"
+    [ngClass]="{
+      'bg-blue-600 text-white hover:bg-blue-700': color === 'primary',
+      'bg-gray-500 text-white': color === 'secondary',
+      'bg-green-600 text-white': color === 'success',
+      'bg-red-600 text-white': color === 'danger',
+      'bg-[#004337] text-white hover:bg-[#01745f] cursor-pointer' : color === 'green',
+      'bg-white text-gray-500 hover:bg-gray-100 cursor-pointer border-1 border-gray-300' : color === 'white',
+      'bg-yellow-500 text-black': color === 'warning'
+    }">
+
+    {{ text }}
+
+</button>

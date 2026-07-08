@@ -1,0 +1,66 @@
+.bg-resturan {
+    background-image: url("/assets/images/bg.png");
+    background-size: cover;
+    background-position: center;
+    height: 550px;
+}
+.poster-promotion {
+    background-image: url("/assets/images/bg.png");
+    background-size: cover;
+    background-position: center;
+    height: 300px;
+}
+.poster-promotion-body{
+    background: linear-gradient(
+  to top,
+  #004337e5,
+  #004337cc
+);}
+.menu-pocition-tranform{
+    background: linear-gradient(
+  to top,
+  #004337a8,
+  #0043379c
+);
+}
+
+@media (max-width: 768px) {
+  swiper-container::part(button-prev),
+  swiper-container::part(button-next) {
+    display: none;
+  }
+}
+.menu-all ul {
+
+    display: flex;
+    gap: 10px;
+    list-style: none;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    scrollbar-width: none;     
+    -ms-overflow-style: none;   /* IE */
+}
+
+.menu-all ul::-webkit-scrollbar {
+    display: none;              
+}
+
+.menu-all ul li {
+    flex: 0 0 auto;             
+    color: #313131;
+    padding: 10px 20px;
+    background-color: #bebebe;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+ 
+.menu-all ul li:hover{
+    background-color: #00664d;
+    color: white;
+
+}

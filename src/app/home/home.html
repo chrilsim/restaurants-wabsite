@@ -1,0 +1,382 @@
+<div class="main-home m-auto  max-w-[1500px]  p-3 " style="font-family: 'Battambang',sans-serif;">
+    <div class="bg-resturan rounded-md overflow-hidden">
+        <div class="menu-pocition-tranform w-full h-full flex flex-col justify-center items-center">
+            <div class="menu-content text-center text-white">
+                <h1 class="text-4xl font-bold" style="font-family: 'Battambang', sans-serif;">សូមស្វាគមន៍មកកាន់ Foodie
+                    Restaurant</h1>
+                <p class="text-lg mt-2" style="font-family: 'Battambang', sans-serif;">
+                    ជ្រើសរើសរបៀបកុម្ម៉ង់អាហារដែលអ្នកពេញចិត្ត ដើម្បីទទួលបានបទពិសោធន៍ដ៏ល្អបំផុត</p>
+            </div>
+            <div class="  w-[80%] lg:w-[65%] mt-4 ">
+                <div class="menu-btn  gap-4  flex justify-center items-center">
+                    <div routerLink="/book-table" class="bg-white w-[100%] cursor-pointer text-[#004337] font-bold p-4 rounded-md">
+                        <div
+                            class="icon-main bg-[#004337] text-white w-[50px] h-[50px] m-auto rounded-full items-center justify-center flex text-[#004337] font-bold text-2xl">
+                            <mat-icon class="">local_dining</mat-icon>
+                        </div>
+                        <div class="text-body items-center justify-center flex flex-col gap-2"
+                            style="font-family: 'Battambang', sans-serif;">
+                            <h1 class="text-xl mt-3 ">មកញ៉ាំនៅហាង</h1>
+                            <p class="mt-2​ text-center">ទទួលយកបរិយាកាសដ៏កក់ក្តៅ និងសេវាកម្មដ៏ល្អឥតខ្ចោះក្នុងហាងផ្ទាល់
+                            </p>
+                            <button 
+                                class="w-full p-3 cursor-pointer hover:bg-[#002f25] bg-[#004337] text-white mt-2 rounded-lg">កក់តុឥឡូវនេះ</button>
+                        </div>
+                    </div>
+                    <div routerLink="/order-online" class="bg-white w-[100%] cursor-pointer text-[#004337] font-bold  p-4 rounded-md">
+                        <div
+                            class="icon-main bg-[#004337] text-white w-[50px] h-[50px] m-auto rounded-full items-center justify-center flex text-[#004337] font-bold text-2xl">
+                            <mat-icon class="">moped_package</mat-icon>
+                        </div>
+                        <div class="text-body items-center justify-center flex flex-col gap-2"
+                            style="font-family: 'Battambang', sans-serif;">
+                            <h1 class="text-xl mt-3 ">កម្ម៉ង់តាមអនឡាញ</h1>
+                            <p class="mt-2 text-center">កម្ម៉ង់ម្ហូបដែលអ្នកចូលចិត្ត ផ្ញើជូនដល់គេហដ្ឋានយ៉ាងរហ័ស</p>
+                            <button
+                                class="w-full p-3 hover:bg-[#002f25] cursor-pointer bg-[#004337] text-white mt-2 rounded-lg">កម្ម៉ង់ឥឡូវនេះ</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+    <div class="tranding-main mt-4">
+        <h2 class="text-2xl font-medium text-gray-500">មុខម្ហូបពេញនិយមបំផុត</h2>
+        <div class="tranding mt-5">
+
+        </div>
+        <swiper-container slides-per-view="5" space-between="10" loop="true" navigation="trur" pagination="false"
+            breakpoints='{
+            "0": {
+            "slidesPerView": 2
+            },
+            "640": {
+            "slidesPerView": 3
+            },
+            "768": {
+            "slidesPerView": 4
+            },
+            "1024": {
+            "slidesPerView": 5
+            }
+        }'>
+
+            @for (item of items; track item) {
+            <swiper-slide>
+
+                <li
+                    class="tranding-body cursor-pointer border-1 border-gray-300 hover:bg-gray-100 flex flex-col gap-4 p-2 max-w-[300px] items-center rounded-lg ">
+
+                    <div class="img max-w-[300px] rounded-lg overflow-hidden">
+                        <div
+                            class="price-tranding font-medium bg-[#004337]/80 text-white text-center py-1 px-3 absolute top-2 right-2 rounded-full">
+                            $8.50/34,850 រ</div>
+                        <img
+                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYodkk2K8K9Zg5jAJ8Du7uReoXkwEdfrOu2F_VhjL7mL5-ImX7qWCC29Q&s=10">
+                    </div>
+
+                    <div class="text-tranding-body flex flex-col gap-2 w-full">
+
+                        <h1 class="font-medium text-2xl truncate">
+                            សាឡាត់ត្រីសាល់ម៉ុនពិសេស
+                        </h1>
+
+                        <p class="mt-2">
+                            ត្រីសាល់ម៉ុនស្រស់ៗ ផ្សំជាមួយបន្លែបៃតងធម្មជាតិ...
+                        </p>
+
+                        <div class="flex justify-between items-center mt-2">
+
+                            <div class="flex items-center gap-1 text-[#004337]">
+
+                                <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">star</mat-icon>
+
+                                <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">star</mat-icon>
+
+                                <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">star</mat-icon>
+
+                                <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">star_half</mat-icon>
+
+                                <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">star_outline</mat-icon>
+
+                            </div>
+
+                            <button
+                                class="bg-[#004337] text-white p-2 items-center flex justify-center rounded-lg hover:bg-[#002f25]">
+                                <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">add_shopping_cart</mat-icon>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </li>
+
+            </swiper-slide>
+            }
+
+        </swiper-container>
+    </div>
+    <!-- ------------------poster-promotion---------------- -->
+    <div class="poster-promotion relative w-full mt-4">
+        <div
+            class="poster-promotion-body w-full h-[300px] p-6 items-start flex flex-col gap-2 justify-center left-0 top-0 bg-red-400 absolute rounded-lg overflow-hidden">
+
+            <button class="text-gray-500 py-2 px-3 bg-white rounded-full">ការផ្តល់ជូនពិសេស</button>
+            <h1 class="text-2xl font-medium text-white">បញ្ចុះតម្លៃ ២០% រាល់ការកម្ម៉ង់ដំបូង!</h1>
+            <h2 class="text-sm text-white">ប្រើប្រាស់កូដ "NEWFOODIE" សម្រាប់ការបញ្ចុះតម្លៃដ៏អស្ចារ្យនេះ។</h2>
+            <button class="text-white py-2 px-3 bg-blue-400 rounded-full text-xl">ការផ្តល់ជូនពិសេស</button>
+            <img src="assets/images/tranding.png"
+                class="w-[300px] h-[300px] xl:w-[450px] absolute top-0 right-10 object-cover z-10" alt="">
+        </div>
+
+    </div>
+    <!------------------menu---------------- -->
+    <div class="menu-all mt-4">
+        <ul>
+            <li>ទាំងអស់</li>
+            <li>មុខម្ហូបប្រចាំហាង</li>
+            <li>ភេសជ្ជៈ</li>
+            <li>បង្អែម</li>
+            <li>អាហារសម្រន់</li>
+        </ul>
+    </div>
+    <!------------------menu diplay---------------- -->
+    <div class="items-diplay mt-6 grid grid-cols-2 md:grid-cols-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+        <div routerLink="/food-detail" class="tranding-body cursor-pointer border-1 border-gray-300 hover:bg-gray-100 flex flex-col gap-4 p-2 max-w-[300px] items-center rounded-lg ">
+            <div class="img max-w-[300px] rounded-lg overflow-hidden">
+                <div
+                    class="price-tranding font-medium bg-[#004337]/80 text-white text-center py-1 px-3 absolute top-2 right-2 rounded-full">
+                    $8.50/34,850 រ</div>
+                <img
+                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYodkk2K8K9Zg5jAJ8Du7uReoXkwEdfrOu2F_VhjL7mL5-ImX7qWCC29Q&s=10">
+            </div>
+            <div class="text-tranding-body flex flex-col gap-2 w-full">
+
+                <h1 class="font-medium text-2xl truncate">
+                    សាឡាត់ត្រីសាល់ម៉ុនពិសេស
+                </h1>
+                <p class="mt-2">
+                    ត្រីសាល់ម៉ុនស្រស់ៗ ផ្សំជាមួយបន្លែបៃតងធម្មជាតិ...
+                </p>
+                <div class="flex justify-between items-center mt-2">
+                    <div class="flex items-center gap-1 text-[#004337]">
+                        <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">star</mat-icon>
+                        <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">star</mat-icon>
+                        <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">star</mat-icon>
+                        <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">star_half</mat-icon>
+                        <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">star_outline</mat-icon>
+                    </div>
+                    <button
+                        class="bg-[#004337] text-white p-2 items-center flex justify-center rounded-lg hover:bg-[#002f25]">
+                        <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">add_shopping_cart</mat-icon>
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+        <div class="tranding-body cursor-pointer border-1 border-gray-300 hover:bg-gray-100 flex flex-col gap-4 p-2 max-w-[300px] items-center rounded-lg ">
+            <div class="img max-w-[300px] rounded-lg overflow-hidden">
+                <div
+                    class="price-tranding font-medium bg-[#004337]/80 text-white text-center py-1 px-3 absolute top-2 right-2 rounded-full">
+                    $8.50/34,850 រ</div>
+                <img
+                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYodkk2K8K9Zg5jAJ8Du7uReoXkwEdfrOu2F_VhjL7mL5-ImX7qWCC29Q&s=10">
+            </div>
+            <div class="text-tranding-body flex flex-col gap-2 w-full">
+
+                <h1 class="font-medium text-2xl truncate">
+                    សាឡាត់ត្រីសាល់ម៉ុនពិសេស
+                </h1>
+                <p class="mt-2">
+                    ត្រីសាល់ម៉ុនស្រស់ៗ ផ្សំជាមួយបន្លែបៃតងធម្មជាតិ...
+                </p>
+                <div class="flex justify-between items-center mt-2">
+                    <div class="flex items-center gap-1 text-[#004337]">
+                        <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">star</mat-icon>
+                        <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">star</mat-icon>
+                        <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">star</mat-icon>
+                        <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">star_half</mat-icon>
+                        <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">star_outline</mat-icon>
+                    </div>
+                    <button
+                        class="bg-[#004337] text-white p-2 items-center flex justify-center rounded-lg hover:bg-[#002f25]">
+                        <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">add_shopping_cart</mat-icon>
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+        <div class="tranding-body cursor-pointer border-1 border-gray-300 hover:bg-gray-100 flex flex-col gap-4 p-2 max-w-[300px] items-center rounded-lg ">
+            <div class="img max-w-[300px] rounded-lg overflow-hidden">
+                <div
+                    class="price-tranding font-medium bg-[#004337]/80 text-white text-center py-1 px-3 absolute top-2 right-2 rounded-full">
+                    $8.50/34,850 រ</div>
+                <img
+                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYodkk2K8K9Zg5jAJ8Du7uReoXkwEdfrOu2F_VhjL7mL5-ImX7qWCC29Q&s=10">
+            </div>
+            <div class="text-tranding-body flex flex-col gap-2 w-full">
+
+                <h1 class="font-medium text-2xl truncate">
+                    សាឡាត់ត្រីសាល់ម៉ុនពិសេស
+                </h1>
+                <p class="mt-2">
+                    ត្រីសាល់ម៉ុនស្រស់ៗ ផ្សំជាមួយបន្លែបៃតងធម្មជាតិ...
+                </p>
+                <div class="flex justify-between items-center mt-2">
+                    <div class="flex items-center gap-1 text-[#004337]">
+                        <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">star</mat-icon>
+                        <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">star</mat-icon>
+                        <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">star</mat-icon>
+                        <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">star_half</mat-icon>
+                        <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">star_outline</mat-icon>
+                    </div>
+                    <button
+                        class="bg-[#004337] text-white p-2 items-center flex justify-center rounded-lg hover:bg-[#002f25]">
+                        <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">add_shopping_cart</mat-icon>
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+        <div class="tranding-body cursor-pointer border-1 border-gray-300 hover:bg-gray-100 flex flex-col gap-4 p-2 max-w-[300px] items-center rounded-lg ">
+            <div class="img max-w-[300px] rounded-lg overflow-hidden">
+                <div
+                    class="price-tranding font-medium bg-[#004337]/80 text-white text-center py-1 px-3 absolute top-2 right-2 rounded-full">
+                    $8.50/34,850 រ</div>
+                <img
+                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYodkk2K8K9Zg5jAJ8Du7uReoXkwEdfrOu2F_VhjL7mL5-ImX7qWCC29Q&s=10">
+            </div>
+            <div class="text-tranding-body flex flex-col gap-2 w-full">
+
+                <h1 class="font-medium text-2xl truncate">
+                    សាឡាត់ត្រីសាល់ម៉ុនពិសេស
+                </h1>
+                <p class="mt-2">
+                    ត្រីសាល់ម៉ុនស្រស់ៗ ផ្សំជាមួយបន្លែបៃតងធម្មជាតិ...
+                </p>
+                <div class="flex justify-between items-center mt-2">
+                    <div class="flex items-center gap-1 text-[#004337]">
+                        <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">star</mat-icon>
+                        <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">star</mat-icon>
+                        <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">star</mat-icon>
+                        <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">star_half</mat-icon>
+                        <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">star_outline</mat-icon>
+                    </div>
+                    <button
+                        class="bg-[#004337] text-white p-2 items-center flex justify-center rounded-lg hover:bg-[#002f25]">
+                        <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">add_shopping_cart</mat-icon>
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+        <div class="tranding-body cursor-pointer border-1 border-gray-300 hover:bg-gray-100 flex flex-col gap-4 p-2 max-w-[300px] items-center rounded-lg ">
+            <div class="img max-w-[300px] rounded-lg overflow-hidden">
+                <div
+                    class="price-tranding font-medium bg-[#004337]/80 text-white text-center py-1 px-3 absolute top-2 right-2 rounded-full">
+                    $8.50/34,850 រ</div>
+                <img
+                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYodkk2K8K9Zg5jAJ8Du7uReoXkwEdfrOu2F_VhjL7mL5-ImX7qWCC29Q&s=10">
+            </div>
+            <div class="text-tranding-body flex flex-col gap-2 w-full">
+
+                <h1 class="font-medium text-2xl truncate">
+                    សាឡាត់ត្រីសាល់ម៉ុនពិសេស
+                </h1>
+                <p class="mt-2">
+                    ត្រីសាល់ម៉ុនស្រស់ៗ ផ្សំជាមួយបន្លែបៃតងធម្មជាតិ...
+                </p>
+                <div class="flex justify-between items-center mt-2">
+                    <div class="flex items-center gap-1 text-[#004337]">
+                        <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">star</mat-icon>
+                        <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">star</mat-icon>
+                        <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">star</mat-icon>
+                        <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">star_half</mat-icon>
+                        <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">star_outline</mat-icon>
+                    </div>
+                    <button
+                        class="bg-[#004337] text-white p-2 items-center flex justify-center rounded-lg hover:bg-[#002f25]">
+                        <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">add_shopping_cart</mat-icon>
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+        <div class="tranding-body cursor-pointer border-1 border-gray-300 hover:bg-gray-100 flex flex-col gap-4 p-2 max-w-[300px] items-center rounded-lg ">
+            <div class="img max-w-[300px] rounded-lg overflow-hidden">
+                <div
+                    class="price-tranding font-medium bg-[#004337]/80 text-white text-center py-1 px-3 absolute top-2 right-2 rounded-full">
+                    $8.50/34,850 រ</div>
+                <img
+                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYodkk2K8K9Zg5jAJ8Du7uReoXkwEdfrOu2F_VhjL7mL5-ImX7qWCC29Q&s=10">
+            </div>
+            <div class="text-tranding-body flex flex-col gap-2 w-full">
+
+                <h1 class="font-medium text-2xl truncate">
+                    សាឡាត់ត្រីសាល់ម៉ុនពិសេស
+                </h1>
+                <p class="mt-2">
+                    ត្រីសាល់ម៉ុនស្រស់ៗ ផ្សំជាមួយបន្លែបៃតងធម្មជាតិ...
+                </p>
+                <div class="flex justify-between items-center mt-2">
+                    <div class="flex items-center gap-1 text-[#004337]">
+                        <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">star</mat-icon>
+                        <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">star</mat-icon>
+                        <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">star</mat-icon>
+                        <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">star_half</mat-icon>
+                        <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">star_outline</mat-icon>
+                    </div>
+                    <button
+                        class="bg-[#004337] text-white p-2 items-center flex justify-center rounded-lg hover:bg-[#002f25]">
+                        <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">add_shopping_cart</mat-icon>
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+        <div class="tranding-body cursor-pointer border-1 border-gray-300 hover:bg-gray-100 flex flex-col gap-4 p-2 max-w-[300px] items-center rounded-lg ">
+            <div class="img max-w-[300px] rounded-lg overflow-hidden">
+                <div
+                    class="price-tranding font-medium bg-[#004337]/80 text-white text-center py-1 px-3 absolute top-2 right-2 rounded-full">
+                    $8.50/34,850 រ</div>
+                <img
+                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYodkk2K8K9Zg5jAJ8Du7uReoXkwEdfrOu2F_VhjL7mL5-ImX7qWCC29Q&s=10">
+            </div>
+            <div class="text-tranding-body flex flex-col gap-2 w-full">
+
+                <h1 class="font-medium text-2xl truncate">
+                    សាឡាត់ត្រីសាល់ម៉ុនពិសេស
+                </h1>
+                <p class="mt-2">
+                    ត្រីសាល់ម៉ុនស្រស់ៗ ផ្សំជាមួយបន្លែបៃតងធម្មជាតិ...
+                </p>
+                <div class="flex justify-between items-center mt-2">
+                    <div class="flex items-center gap-1 text-[#004337]">
+                        <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">star</mat-icon>
+                        <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">star</mat-icon>
+                        <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">star</mat-icon>
+                        <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">star_half</mat-icon>
+                        <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">star_outline</mat-icon>
+                    </div>
+                    <button
+                        class="bg-[#004337] text-white p-2 items-center flex justify-center rounded-lg hover:bg-[#002f25]">
+                        <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">add_shopping_cart</mat-icon>
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+
+</div>

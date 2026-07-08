@@ -1,0 +1,398 @@
+
+<div class="main-book-table max-w-[1500px] mx-auto p-3" style="font-family: 'Battambang',sans-serif;">
+    <h2 class="font-medium text-2xl">កក់តុក (Book a Table)</h2>
+    <div class="flex defoult-book-table gap-3 mt-3">
+        <ul>
+            <li><span>1</span> ជ្រើសរើសតុ</li>
+            <li><span>2</span> ព័ត៌មានលម្អិត</li>
+            <li><span>3</span> ការបញ្ជាក់</li>
+        </ul>
+    </div>
+    <div class="info-option grid grid-cols-1 lg:grid-cols-3 gap-3 mt-3 ">
+        <!-- ------------left side party size---------------- -->
+        <div class="party-sixe lg:col-span-2">
+            <div class="bg-white border border-gray-300 p-3 rounded-md mt-3">
+                <p class="mb-3 font-medium">ចំនួនភ្ញៀវ (Party Size)</p>
+                <ul class="grid w-full grid-cols-5 sm:grid-cols-10 gap-3">
+                    @for (item of [1,2,3,4,5,6,7,8,9,10]; track item) {
+                    <li (click)="selectedParty = item"
+                        class="cursor-pointer  flex items-center justify-center h-12 rounded-lg border border-gray-300 transition-all duration-300 hover:bg-[#004337] hover:text-white"
+                        [class.bg-[#004337]]="selectedParty === item" [class.text-white]="selectedParty === item"
+                        [class.border-[#004337]]="selectedParty === item">
+                        {{ item }}
+                    </li>
+                    }
+                </ul>
+            </div>
+            <div class="bg-white border w-full border-gray-300 p-3 rounded-md mt-3">
+                <h2>ជ្រើសរើសថ្ងៃ (Select Date)</h2>
+                <div class="mt-4">
+                    <ul class="grid grid-cols-4   gap-3 lg:grid-cols-7 lg:grid-cols-6 md:grid-cols-5  sm:grid-cols-4">
+                        @for (item of dates; track item.date) {
+                        <li class="border rounded-lg p-3 text-center hover:bg-[#004337b0]"
+                            [ngClass]="{'bg-[#004337] text-white': selectedDate === item.date}"
+                            (click)="selectedDate = item.date">
+                            <p>{{ item.label || (item.date | date:'EEEE') }}</p>
+                            <p class="text-2xl font-bold">{{ item.date | date:'dd' }}</p>
+                            <p>{{ item.date | date:'MMMM' }}</p>
+                        </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+
+            <div class="select-time bg-white border w-full border-gray-300 p-3 rounded-md mt-3">
+                <h2 class="text-lg font-semibold mb-4">
+                    ជ្រើសរើសម៉ោង (Select Time)
+                </h2>
+
+                <!-- Morning -->
+                <div class="mb-6">
+                    <h3 class="font-medium mb-3">🌤 ពេលព្រឹក (Morning)</h3>
+
+                    <ul class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+                        @for (time of morningTimes; track time) {
+                        <li (click)="selectedTime = time"
+                            class="cursor-pointer rounded-lg border border-gray-300 py-3 text-center transition-all duration-300 hover:bg-[#004337] hover:text-white"
+                            [class.bg-[#004337]]="selectedTime === time" [class.text-white]="selectedTime === time"
+                            [class.border-[#004337]]="selectedTime === time">
+                            {{ time }}
+                        </li>
+                        }
+                    </ul>
+                </div>
+
+                <!-- Afternoon -->
+                <div class="mb-6">
+                    <h3 class="font-medium mb-3">☀️ ពេលរសៀល (Afternoon)</h3>
+
+                    <ul class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+                        @for (time of afternoonTimes; track time) {
+                        <li (click)="selectedTime = time"
+                            class="cursor-pointer rounded-lg border border-gray-300 py-3 text-center transition-all duration-300 hover:bg-[#004337] hover:text-white"
+                            [class.bg-[#004337]]="selectedTime === time" [class.text-white]="selectedTime === time"
+                            [class.border-[#004337]]="selectedTime === time">
+                            {{ time }}
+                        </li>
+                        }
+                    </ul>
+                </div>
+
+                <!-- Evening -->
+                <div>
+                    <h3 class="font-medium mb-3">🌙 ពេលល្ងាច (Evening)</h3>
+
+                    <ul class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+                        @for (time of eveningTimes; track time) {
+                        <li (click)="selectedTime = time"
+                            class="cursor-pointer rounded-lg border border-gray-300 py-3 text-center transition-all duration-300 hover:bg-[#004337] hover:text-white"
+                            [class.bg-[#004337]]="selectedTime === time" [class.text-white]="selectedTime === time"
+                            [class.border-[#004337]]="selectedTime === time">
+                            {{ time }}
+                        </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+            <div class="bg-white rounded-xl border border-gray-300 p-5 mt-3">
+                <h2 class="font-medium mb-4">
+                    ជ្រើសរើសកន្លែង (Seating Area)
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+                    @for(area of seatingAreas; track area.id) {
+
+                    <div (click)="setArea(area.id)"
+                        class="relative overflow-hidden rounded-xl cursor-pointer border-2 transition-all duration-300"
+                        [class.border-[#004337]]="selectedArea === area.id"
+                        [class.border-transparent]="selectedArea !== area.id">
+
+                        <img [src]="area.image" [alt]="area.name" class="w-full h-40 object-cover">
+
+                        <!-- overlay -->
+                        <div class="absolute inset-0 bg-black/45"></div>
+
+                        <!-- text -->
+                        <div class="absolute bottom-3 left-3 text-white">
+                            <h3 class="font-semibold text-lg">
+                                {{ area.name }}
+                            </h3>
+                            <p class="text-sm">
+                                {{ area.desc }}
+                            </p>
+                        </div>
+
+                        <!-- selected icon -->
+                        @if(selectedArea === area.id) {
+                        <div
+                            class="absolute top-3 right-3 w-7 h-7 rounded-full flex items-center justify-center text-white">
+                            <mat-icon class="!text-[24px]">check_circle</mat-icon>
+                        </div>
+                        }
+
+                    </div>
+                    }
+                </div>
+            </div>
+
+            <div class="table-selection bg-white  rounded-xl h-auto border border-gray-300 p-5 mt-3">
+                <h2>ជ្រើសរើសទីតាំងតុ (Table Selection)</h2>
+                <div class="answer-check flex gap-3 mt-3">
+                    <div class=" flex items-center gap-2 mt-3">
+                        <span class="inline-block w-5 h-5 rounded-full bg-green-500 border border-gray-300"></span>
+                        <h2>អាចកក់បាន (Available)</h2>
+                    </div>
+                    <div class=" flex items-center gap-2 mt-3">
+                        <span class="inline-block w-5 h-5 rounded-full bg-blue-500 border border-gray-300"></span>
+                        <h2>មានភ្ញៀវ (Occupied)</h2>
+                    </div>
+                    <div class=" flex items-center gap-2 mt-3">
+                        <span class="inline-block w-5 h-5 rounded-full bg-red-500 border border-gray-300"></span>
+                        <h2>តុដែលបានជ្រើសរើស (Selected)</h2>
+                    </div>
+                </div>
+                <div class="talble-pocition w-full  bg-white h-auto p-2 mt-4 rounded-md">
+                    <div class="relative w-full h-[400px] border rounded-xl">
+
+                        <div class="relative w-full h-[400px]  h-auto rounded-xl bg-gray-50">
+                            <div class="flex items-center my-4">
+                                <div class="flex-1 border-t border-gray-400"></div>
+
+                                <span class="px-4 text-sm font-semibold text-gray-600">
+                                    🚪 ច្រកចូល (Entrance)
+                                </span>
+
+                                <div class="flex-1 border-t border-gray-400"></div>
+                            </div>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+
+                                @for(table of tables; track table.id){
+
+                                <div (click)="selectTable(table)"
+                                    class="rounded-xl p-4 text-center cursor-pointer transition-all"
+                                    [class.bg-green-500]="table.status==='available'"
+                                    [class.bg-red-500]="table.status==='occupied'"
+                                    [class.bg-blue-500]="table.status==='selected'">
+
+                                    <mat-icon>table_restaurant</mat-icon>
+
+                                    <div class="font-bold">{{table.id}}</div>
+
+                                    <div class="text-sm">
+                                        {{table.seats}} Seats
+                                    </div>
+
+                                </div>
+
+                                }
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+                    @if(selectedTable){
+
+                    <div class="mt-5 p-4 border rounded-lg bg-white">
+                        <h3 class="font-bold">Table Selected</h3>
+
+                        <p>Table : {{selectedTable.id}}</p>
+                        <p>Seats : {{selectedTable.seats}}</p>
+                    </div>
+
+                    }
+                </div>
+            </div>
+            <div class="bg-white rounded-xl h-auto border border-gray-300 p-5 mt-3">
+                <h2>ព័ត៌មានទំនាក់ទំនង (Contact Information)</h2>
+                <form #ContactInformation="ngForm" (ngSubmit)="submitForm(ContactInformation)">
+                    <div class="grid grid-cols-1 gap-4 mt-3">
+                        <div class=" flex  gap-4 w-full ">
+                            <div class="w-full">
+                                <label for="name" class="block mb-1">ឈ្មោះ (Name)</label>
+                                <input type="text" id="name" name="name" [(ngModel)]="contactInformation.fullName"
+                                    required class="w-full border border-gray-300 rounded-md p-2">
+                            </div>
+                            <div class="w-full">
+                                <label for="phone" class="block mb-1">លេខទូរស័ព្ទ (Phone Number)</label>
+                                <input type="tel" id="phone" name="phone" [(ngModel)]="contactInformation.phone"
+                                    required class="w-full border border-gray-300 rounded-md p-2">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="email" class="block mb-1">អ៊ីមែល (Email)</label>
+                            <input type="email" id="email" name="email" [(ngModel)]="contactInformation.email" required
+                                class="w-full border border-gray-300 rounded-md p-2">
+                        </div>
+
+                        <div>
+                            <label for="specialRequests" class="block mb-1">សំណើពិសេស (Special Requests)</label>
+                            <label for="specialRequests" class="block mb-1 mt-4">ប្រតិកម្មអាហារ ឬ ឱកាសពិសេស (Allergies
+                                or Special Occasions)</label>
+                            <textarea id="specialRequests" name="specialRequests"
+                                [(ngModel)]="contactInformation.message" rows="3"
+                                class="w-full border border-gray-300 rounded-md p-2"></textarea>
+                        </div>
+                    </div>
+
+                    <button type="submit"
+                        class="mt-4 bg-[#004337] text-white px-4 py-2 rounded-md hover:bg-[#00332a] transition-all duration-300">
+                        បញ្ជូន (Submit)
+                    </button>
+
+                </form>
+            </div>
+        </div>
+
+        <!-- ------------right side summary---------------- -->
+        <div class="col-span-1 bg-white border-1 border-gray-300 p-3 rounded-md mt-3">
+            <h2>សេចក្តីសង្ខេប (Summary)</h2>
+            <div class="flex-1 mt-4 border-t border-gray-200"></div>
+            <div class=" flex gap-3 mt-3">
+                <div class="">
+                    <mat-icon>group</mat-icon>
+                </div>
+                <div class="">
+                    <h2>ចំនួនភ្ញៀវ (Party Size)</h2>
+                    <p>{{ selectedParty|| 'មិនបានជ្រើសរើស (Not Selected)' }} នាក់</p>
+                </div>
+            </div>
+            <div class=" flex gap-3 mt-3">
+                <div class="">
+                    <mat-icon>date_range</mat-icon>
+                </div>
+                <div class="">
+                    <h2>កាលបរិច្ឆេទ</h2>
+                    <p>{{ selectedDate|| 'មិនបានជ្រើសរើស (Not Selected)' }}</p>
+                </div>
+            </div>
+            <div class=" flex gap-3 mt-3">
+                <div class="">
+                    <mat-icon>timer</mat-icon>
+                </div>
+                <div class="">
+                    <h2>ម៉ោង</h2>
+                    <p>{{ selectedTime|| 'មិនបានជ្រើសរើស (Not Selected)' }}</p>
+                </div>
+            </div>
+            <div class=" flex gap-3 mt-3">
+                <div class="">
+                    <mat-icon>location_on</mat-icon>
+                </div>
+                <div class="">
+                    <h2>តំបន់</h2>
+                    <p>{{ selectedSeatingArea?.name|| 'មិនបានជ្រើសរើស (Not Selected)' }}</p>
+                </div>
+            </div>
+            <div class=" flex gap-3 mt-3">
+                <div class="">
+                    <mat-icon>table</mat-icon>
+                </div>
+                <div class="">
+                    <h2>លេខតុ</h2>
+                    <p>{{ selectedTable?.id|| 'មិនបានជ្រើសរើស (Not Selected)' }} ({{selectedTable?.seats}} នាក់)</p>
+                </div>
+            </div>
+            <div class="flex-1 mt-4 border-t border-gray-200"></div>
+            <div class=" flex justify-between items-center mt-3">
+                <div class="">
+                    <h2>ថ្លៃសេវាកក់ (Booking Fee)</h2>
+                </div>
+                <div class="">
+                    <h2>$0.00 / 0៛</h2>
+                </div>
+            </div>
+            <button 
+                (click)="book_Table()";
+                class="mt-4 w-full bg-[#004337] text-white px-4 py-3 rounded-md hover:bg-[#00332a] transition-all duration-300">
+                បញ្ជាក់ការកក់ (Confirm Booking)
+            </button>
+            <h2 class="mt-1">ដោយចុច "បញ្ជាក់ការកក់" អ្នកយល់ព្រមតាមលក្ខខណ្ឌរបស់យើង។</h2>
+            <button class="items-center flex w-full gap-3 p-3 bg-blue-100 rounded-lg mt-4">
+                <mat-icon class="!text-[24px] text-blue-500">info</mat-icon>
+                ការកក់អាចលុបចោលវិញបានមុន ២ ម៉ោង នៃម៉ោងកក់។
+            </button>
+
+        </div>
+    </div>
+
+
+    --------------success message----------------
+    @if(Booking_Terminal){
+    <div class="fixed inset-0 flex flex-col items-center justify-center bg-black/40 z-250" >
+        <div class=" flex flex-col justify-center items-center text-white gap-3 ">
+            <div class="  text-green-400  items-center flex justify-center bg-white w-[40px] h-[40px] rounded-full">
+                <mat-icon class="text-2xl">check_circle</mat-icon>
+            </div>
+            <div class="items-center flex justify-center flex-col">
+                <h2 class="font-medium text-2xl">ការកក់តុបានជោគជ័យ!</h2>
+                <p>សូមអរគុណសម្រាប់ការជ្រើសរើស DineControl</p>
+            </div>
+
+        </div>
+        <div
+            class="bg-white border-1 mt-3 border-blue-700 overflow-hidden rounded-lg shadow-lg text-center sm:w-[400px] w-[350px] ">
+            <div class="nav-popup w-full bg-green-500  py-3 text-white">
+                <h2 class="text-2xl">ព័ត៌មានការកក់</h2>
+                <p class="text-sm">DineControl Booking Terminal</p>
+            </div>
+            <div class="code-nav flex items-center justify-between p-3">
+                <div class="flex flex-col gap-2 items-center justify-between">
+                    <p>លេខកូដកក់</p>
+                    <h2>#BK-7721</h2>
+                </div>
+                <div class="flex flex-col gap-2 items-center justify-between">
+                    <p>ស្ថានភាព</p>
+                    <button class="bg-green-200 py-1 px-2 rounded-full">បានបញ្ជាក់</button>
+                </div>
+            </div>
+            <div class="flex-1 mt-2 mb-2 border-t border-gray-200"></div>
+            <!-- ----------------body popup----------------- -->
+            <div class="code-nav flex items-center justify-between p-3">
+                <div class="flex flex-col justify-start items-start gap-2">
+                    <p>ឈ្មោះអតិថិជន:</p>
+                    <p>កាលបរិច្ឆេទ:</p>
+                    <p>ម៉ោង:</p>
+                    <p>ចំនួនភ្ញៀវ:</p>
+                    <p>តំបន់បម្រើ:</p>
+                    <p>លេខតុ:</p>
+
+                </div>
+                <div class="flex flex-col justify-end items-end gap-2">
+                    <p>Sokha Meng</p>
+                    <p>ថ្ងៃសៅរ៍, ១៥ មិថុនា ២០២៤</p>
+                    <p>០៦:០០ ល្ងាច</p>
+                    <p>៤ នាក់</p>
+                    <p>ក្នុងហាង (Indoor)</p>
+                    <p>T-03</p>
+
+                </div>
+            </div>
+            <div class="flex-1 mt-4 border-dashed border-t border-gray-500"></div>
+            <button
+                class="p-4 bg-gray-200 m-3 rounded-lg border-dashed border-1 border-gray-500">សូមបង្ហាញបង្កាន់ដៃនេះទៅកាន់បុគ្គលិកនៅពេលមកដល់ហាង។</button>
+        </div>
+        <div class="flex items-center justify-between gap-2 sm:w-[400px] w-[350px] mt-3 ">
+            <button class="bg-green-500 hover:bg-green-600 cursor-pointer p-3 w-full rounded-lg  flex text-white gap-2 items-center justify-center">
+                <mat-icon>download_2</mat-icon>
+                <p>ទាញយកបង្កាន់ដៃ</p>
+            </button>
+            <button (click)="book_Table()" class="bg-white p-3 hover:bg-gray-100 rounded-lg cursor-pointer  w-full flex text-gray-600 gap-2 items-center justify-center">
+                <mat-icon>home</mat-icon>
+                <p>ត្រឡប់ទៅទំព័រដើម</p>
+            </button>
+        </div>
+        <div class="mt-4 text-white flex items-center gap-2 cursor-pointer hover:text-amber-100">
+            <mat-icon>info</mat-icon>
+            <p class="">ត្រូវការជំនួយ? ទាក់ទងមកយើង</p>
+        </div>
+
+    </div>
+    }
+
+
+
+</div>
